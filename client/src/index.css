@@ -1,0 +1,156 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* DARK MODE (DEFAULT) — untouched */
+  --bg-deep:       #0f172a;
+  --bg-card:       #1e293b;
+  --bg-card-hover: #334155;
+  --text-main:     #ffffff;
+  --text-muted:    #94a3b8;
+  --border-dim:    rgba(51, 65, 85, 0.5);
+  --primary:       #2563eb;
+}
+
+.light-mode {
+  /* LIGHT MODE variable overrides */
+  --bg-deep:       #f1f5f9;
+  --bg-card:       #ffffff;
+  --bg-card-hover: #f8fafc;
+  --text-main:     #0f172a;
+  --text-muted:    #64748b;
+  --border-dim:    rgba(203, 213, 225, 0.8);
+  --primary:       #3b82f6;
+}
+
+html, body, #root {
+  background-color: var(--bg-deep);
+  color: var(--text-main);
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+@layer utilities {
+  .no-scrollbar::-webkit-scrollbar   { display: none; }
+  .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  .custom-scrollbar::-webkit-scrollbar       { width: 6px; }
+  .custom-scrollbar::-webkit-scrollbar-track { background: var(--bg-deep); }
+  .custom-scrollbar::-webkit-scrollbar-thumb { background: var(--bg-card); border-radius: 10px; }
+}
+
+/* ================================================================
+   LIGHT MODE GLOBAL OVERRIDES
+   All rules below are scoped to .light-mode — dark mode is NOT
+   touched by anything in this section.
+   ================================================================ */
+
+/* ── Page backgrounds ─────────────────────────────────────────── */
+.light-mode .bg-\[#0f172a\]      { background-color: #f1f5f9 !important; }
+.light-mode .bg-\[#0f172a\]\/80  { background-color: rgba(241,245,249,0.92) !important; }
+.light-mode .bg-\[#0f172a\]\/60  { background-color: rgba(241,245,249,0.80) !important; }
+.light-mode .bg-slate-950        { background-color: #f8fafc !important; }
+.light-mode .bg-slate-950\/40    { background-color: rgba(248,250,252,0.7) !important; }
+.light-mode .bg-slate-950\/20    { background-color: rgba(241,245,249,0.5) !important; }
+
+/* ── Card surfaces ────────────────────────────────────────────── */
+.light-mode .bg-slate-900        { background-color: #ffffff !important; }
+.light-mode .bg-slate-900\/40    { background-color: rgba(255,255,255,0.7) !important; }
+.light-mode .bg-slate-900\/50    { background-color: rgba(255,255,255,0.8) !important; }
+.light-mode .bg-slate-900\/60    { background-color: rgba(255,255,255,0.9) !important; }
+.light-mode .bg-slate-900\/80    { background-color: rgba(255,255,255,0.95) !important; }
+
+/* ── Secondary surfaces ───────────────────────────────────────── */
+.light-mode .bg-slate-800        { background-color: #f1f5f9 !important; }
+.light-mode .bg-slate-800\/20    { background-color: rgba(241,245,249,0.5) !important; }
+.light-mode .bg-slate-800\/30    { background-color: rgba(241,245,249,0.6) !important; }
+.light-mode .bg-slate-800\/40    { background-color: rgba(226,232,240,0.4) !important; }
+.light-mode .bg-slate-800\/50    { background-color: rgba(226,232,240,0.5) !important; }
+.light-mode .bg-slate-800\/60    { background-color: rgba(226,232,240,0.7) !important; }
+.light-mode .bg-slate-700\/50    { background-color: rgba(203,213,225,0.5) !important; }
+.light-mode .bg-transparent      { background-color: #ffffff !important; }
+
+/* White-tinted overlays used as dark card accents */
+.light-mode .bg-white\/5         { background-color: rgba(15,23,42,0.04) !important; }
+.light-mode .bg-white\/10        { background-color: rgba(15,23,42,0.06) !important; }
+
+/* ── Hover states ─────────────────────────────────────────────── */
+.light-mode .hover\:bg-slate-900:hover  { background-color: #f8fafc !important; }
+.light-mode .hover\:bg-slate-850:hover  { background-color: #e2e8f0 !important; }
+.light-mode .hover\:bg-slate-800:hover  { background-color: #e2e8f0 !important; }
+.light-mode .hover\:bg-slate-700:hover  { background-color: #cbd5e1 !important; }
+
+/* ── Borders ──────────────────────────────────────────────────── */
+.light-mode .border-slate-800      { border-color: #e2e8f0 !important; }
+.light-mode .border-slate-800\/50  { border-color: rgba(203,213,225,0.5) !important; }
+.light-mode .border-slate-800\/80  { border-color: rgba(203,213,225,0.8) !important; }
+.light-mode .border-slate-700      { border-color: #cbd5e1 !important; }
+.light-mode .border-slate-700\/50  { border-color: rgba(203,213,225,0.5) !important; }
+.light-mode .border-slate-700\/30  { border-color: rgba(203,213,225,0.3) !important; }
+/* white/opacity borders (used inside dark cards) → subtle light border */
+.light-mode .border-white\/5       { border-color: rgba(15,23,42,0.08) !important; }
+.light-mode .border-white\/10      { border-color: rgba(15,23,42,0.10) !important; }
+.light-mode .border-white\/20      { border-color: rgba(15,23,42,0.14) !important; }
+
+/* ── TEXT — the main fix area ─────────────────────────────────── */
+/* Near-invisible light text on white bg */
+.light-mode .text-white     { color: #0f172a !important; }
+.light-mode .text-slate-50  { color: #0f172a !important; }
+.light-mode .text-slate-100 { color: #1e293b !important; }
+.light-mode .text-slate-200 { color: #334155 !important; }
+.light-mode .text-slate-300 { color: #475569 !important; }
+.light-mode .text-slate-400 { color: #475569 !important; }
+.light-mode .text-slate-500 { color: #64748b !important; }
+.light-mode .text-slate-600 { color: #475569 !important; }
+
+/* Hover text overrides */
+.light-mode .hover\:text-white:hover     { color: #0f172a !important; }
+.light-mode .hover\:text-slate-200:hover { color: #1e293b !important; }
+
+/* Gradient clip-text headings (from-white to-slate-400 etc.) */
+.light-mode .bg-clip-text.text-transparent {
+  background: linear-gradient(135deg, #1e293b, #475569) !important;
+  -webkit-background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+}
+
+/* ── INPUTS / FORM ELEMENTS ───────────────────────────────────── */
+.light-mode input,
+.light-mode select,
+.light-mode textarea {
+  background-color: #ffffff !important;
+  color: #0f172a !important;
+  border-color: #cbd5e1 !important;
+}
+.light-mode input::placeholder,
+.light-mode textarea::placeholder {
+  color: #94a3b8 !important;
+}
+/* Search / filter inputs that use bg-transparent */
+.light-mode input.bg-transparent {
+  background-color: #ffffff !important;
+}
+
+/* ── ICONS (lucide-react uses currentColor — text color drives icon color) */
+/* Icons inside components that still show too-light because their parent
+   uses a specific text color class */
+.light-mode svg { color: inherit; }
+
+/* Icon containers that are dark-on-dark */
+.light-mode .text-slate-700 { color: #334155 !important; }
+
+/* ── Dividers / separators ────────────────────────────────────── */
+.light-mode .divide-slate-800 > * + * { border-color: #e2e8f0 !important; }
+
+/* ── Misc utility ─────────────────────────────────────────────── */
+.light-mode .shadow-inner { box-shadow: inset 0 2px 4px rgba(15,23,42,0.06) !important; }
+.light-mode .backdrop-blur-xl { --tw-backdrop-blur: blur(24px); }
+
+/* Accent tint surfaces (colored glow panels) — lighten them in light mode */
+.light-mode .bg-blue-500\/5   { background-color: rgba(59,130,246,0.06) !important; }
+.light-mode .bg-blue-500\/10  { background-color: rgba(59,130,246,0.08) !important; }
+.light-mode .bg-rose-500\/10  { background-color: rgba(244,63,94,0.07) !important; }
+.light-mode .bg-emerald-500\/10 { background-color: rgba(16,185,129,0.07) !important; }
+.light-mode .bg-fuchsia-500\/5  { background-color: rgba(217,70,239,0.05) !important; }
